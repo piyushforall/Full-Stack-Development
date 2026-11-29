@@ -22,7 +22,7 @@ This experiment demonstrates initializing Git, ignoring sensitive/generated file
 3. **Add the GitHub remote and push:**
    ```bash
    git remote add origin https://github.com/piyushforall/Full-Stack-Development.git
-   git push -u origin main
+   git push -u origin main.
    ```
 
 ## Verification
