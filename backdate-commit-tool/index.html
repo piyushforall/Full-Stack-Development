@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Back-Dated Commit Helper</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 48%);
+      color: var(--text);
+      padding: 28px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+
+    .banner.show {
+      display: block;
+    }
+
+    .banner.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .banner.error {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .banner.ok {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+      font-family: inherit;
+    }
+
+    .repo-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 6px 0 18px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.05s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .meta strong {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    pre {
+      margin: 0;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 220px;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .grid,
+      .meta {
+        grid-template-columns: 1fr;
+      }
+      .repo-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Back-Dated Commit Helper</h1>
+      <p>Save your changes in the repo, pick the date, message, and branch, then commit and push.</p>
+    </div>
+
+    <div id="fileBanner" class="banner warn">
+      <strong>Open this via <code>start.bat</code> (or <code>node server.js</code>).</strong>
+      Browsers block local <code>file://</code> pages from running Git commands directly.
+    </div>
+
+    <div id="resultBanner" class="banner"></div>
+
+    <div class="card">
+      <form id="commitForm">
+        <div class="field">
+          <label for="repoPath">Repository Path</label>
+          <div class="repo-row">
+            <input type="text" id="repoPath" placeholder="Leave blank for parent repository" />
+            <button type="button" id="refreshBtn" class="btn-secondary">Refresh Status</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="dateInput">Commit Date</label>
+            <input type="date" id="dateInput" required />
+          </div>
+          <div class="field">
+            <label for="timeInput">Time (24h)</label>
+            <input type="time" id="timeInput" step="1" value="14:30:00" required />
+          </div>
+          <div class="field">
+            <label for="offsetInput">UTC Offset</label>
+            <input type="text" id="offsetInput" value="+05:30" placeholder="+05:30" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="branchInput">Branch</label>
+          <input type="text" id="branchInput" list="branchList" placeholder="main" required />
+          <datalist id="branchList"></datalist>
+          <div class="hint">Must match the repo's currently checked-out branch.</div>
+        </div>
+
+        <div class="field">
+          <label for="messageInput">Commit Message</label>
+          <textarea id="messageInput" placeholder="e.g., Added event service updates" required></textarea>
+        </div>
+
+        <div class="checks">
+          <label class="check">
+            <input type="checkbox" id="stageAllInput" checked />
+            <span>Stage all changes (<code>git add .</code>)</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="pushInput" checked />
+            <span>Push to <code>origin</code> after commit</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn" class="btn-primary">Commit &amp; Push</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Repository Status</div>
+      <div id="envBanner" class="banner warn">
+        Heads up: a <code>.env</code> file appears in your uncommitted changes. Check <code>.gitignore</code> before using <code>git add .</code>.
+      </div>
+      <div class="meta">
+        <div><strong>Current branch:</strong> <span id="metaBranch">-</span></div>
+        <div><strong>Author email:</strong> <span id="metaEmail">-</span></div>
+        <div><strong>Remote origin:</strong> <span id="metaRemote">-</span></div>
+        <div><strong>Changed files:</strong> <span id="metaCount">-</span></div>
+      </div>
+      <pre id="statusOutput">Loading repository status...</pre>
+    </div>
+
+    <div class="card" id="outputCard">
+      <div class="section-title">Last Commit / Command Output</div>
+      <pre id="commandOutput">No commit run yet in this session.</pre>
+    </div>
+  </div>
+
+  <script>
+    const fileBanner = document.getElementById('fileBanner');
+    const resultBanner = document.getElementById('resultBanner');
+    const envBanner = document.getElementById('envBanner');
+    const form = document.getElementById('commitForm');
+    const repoPathInput = document.getElementById('repoPath');
+    const dateInput = document.getElementById('dateInput');
+    const timeInput = document.getElementById('timeInput');
+    const offsetInput = document.getElementById('offsetInput');
+    const branchInput = document.getElementById('branchInput');
+    const branchList = document.getElementById('branchList');
+    const messageInput = document.getElementById('messageInput');
+    const stageAllInput = document.getElementById('stageAllInput');
+    const pushInput = document.getElementById('pushInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    const metaBranch = document.getElementById('metaBranch');
+    const metaEmail = document.getElementById('metaEmail');
+    const metaRemote = document.getElementById('metaRemote');
+    const metaCount = document.getElementById('metaCount');
+    const statusOutput = document.getElementById('statusOutput');
+    const commandOutput = document.getElementById('commandOutput');
+
+    function setLocalDefaults() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      dateInput.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+      const tzMinutes = -now.getTimezoneOffset();
+      const sign = tzMinutes >= 0 ? '+' : '-';
+      const abs = Math.abs(tzMinutes);
+      offsetInput.value = `${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`;
+    }
+
+    function showBanner(el, type, text) {
+      el.className = `banner show ${type}`;
+      el.textContent = text;
+    }
+
+    function hideBanner(el) {
+      el.className = 'banner';
+      el.textContent = '';
+    }
+
+    function updateSubmitLabel() {
+      submitBtn.textContent = pushInput.checked ? 'Commit & Push' : 'Commit Locally';
+    }
+
+    async function loadStatus() {
+      hideBanner(envBanner);
+      statusOutput.textContent = 'Checking git status...';
+      refreshBtn.disabled = true;
+
+      try {
+        const query = repoPathInput.value.trim()
+          ? `?repo=${encodeURIComponent(repoPathInput.value.trim())}`
+          : '';
+        const res = await fetch(`/api/status${query}`);
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Failed to read repository status.');
+        }
+
+        if (!repoPathInput.value.trim()) {
+          repoPathInput.value = data.repoRoot;
+        }
+
+        metaBranch.textContent = data.currentBranch || '(none / unborn)';
+        metaEmail.textContent = data.userEmail || '(not configured)';
+        metaRemote.textContent = data.remoteUrl || '(no origin remote)';
+        metaCount.textContent = String(data.statusLines.length);
+
+        branchList.innerHTML = '';
+        data.branches.forEach((b) => {
+          const opt = document.createElement('option');
+          opt.value = b;
+          branchList.appendChild(opt);
+        });
+
+        if (!branchInput.value.trim() && data.currentBranch) {
+          branchInput.value = data.currentBranch;
+        }
+
+        if (data.statusLines.length > 0) {
+          statusOutput.textContent = data.statusLines.join('\n');
+        } else {
+          statusOutput.textContent = 'Working tree clean (no changes to commit).';
+        }
+
+        if (data.hasEnvChange) {
+          envBanner.className = 'banner show warn';
+        }
+
+        if (data.lastCommit && commandOutput.textContent === 'No commit run yet in this session.') {
+          commandOutput.textContent = `Latest commit in repo:\n${data.lastCommit}`;
+        }
+      } catch (err) {
+        statusOutput.textContent = `Error: ${err.message}`;
+        showBanner(resultBanner, 'error', err.message);
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    pushInput.addEventListener('change', updateSubmitLabel);
+    refreshBtn.addEventListener('click', loadStatus);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideBanner(resultBanner);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = pushInput.checked ? 'Committing & Pushing...' : 'Committing...';
+
+      try {
+        const res = await fetch('/api/commit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            repoPath: repoPathInput.value.trim(),
+            date: dateInput.value.trim(),
+            time: timeInput.value.trim(),
+            offset: offsetInput.value.trim(),
+            branch: branchInput.value.trim(),
+            message: messageInput.value.trim(),
+            stageAll: stageAllInput.checked,
+            push: pushInput.checked,
+          }),
+        });
+
+        const data = await res.json();
+        const sections = [];
+        if (data.commitOutput) sections.push(`--- git commit ---\n${data.commitOutput}`);
+        if (data.pushOutput) sections.push(`--- git push ---\n${data.pushOutput}`);
+        if (data.lastCommit) sections.push(`--- git log -1 --format=fuller ---\n${data.lastCommit}`);
+        if (data.details) sections.push(data.details);
+        if (sections.length > 0) {
+          commandOutput.textContent = sections.join('\n\n');
+        }
+
+        if (!res.ok || !data.ok) {
+          const type = data.committed ? 'warn' : 'error';
+          showBanner(resultBanner, type, data.error || 'Operation failed.');
+        } else {
+          const actionText = data.pushed
+            ? `Committed and pushed to origin/${data.branch} with date ${data.timestamp}.`
+            : `Committed locally on ${data.branch} with date ${data.timestamp}.`;
+          showBanner(resultBanner, 'ok', actionText);
+          messageInput.value = '';
+        }
+
+        await loadStatus();
+      } catch (err) {
+        showBanner(resultBanner, 'error', err.message || 'Network error.');
+      } finally {
+        submitBtn.disabled = false;
+        updateSubmitLabel();
+      }
+    });
+
+    setLocalDefaults();
+    updateSubmitLabel();
+
+    if (window.location.protocol === 'file:') {
+      fileBanner.className = 'banner show warn';
+      submitBtn.disabled = true;
+      refreshBtn.disabled = true;
+      statusOutput.textContent = 'Run start.bat or "node server.js --open" inside backdate-commit-tool.';
+    } else {
+      loadStatus();
+    }
+  </script>
+</body>
+</html>
