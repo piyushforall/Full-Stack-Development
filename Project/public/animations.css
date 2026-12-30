@@ -1,0 +1,860 @@
+/* =========================================================
+   LOCUS — Motion & Interaction System
+   Follows Motion & Interaction Specification v1
+   ========================================================= */
+
+:root {
+  --motion-instant: 100ms;
+  --motion-fast: 140ms;
+  --motion-standard: 190ms;
+  --motion-surface: 260ms;
+  --motion-layout: 360ms;
+  --motion-expressive: 480ms;
+  --motion-intro: 560ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-linear: linear;
+}
+
+/* ---------- 1. Page Entrance Choreography (first load only) ---------- */
+
+@keyframes bgAccentEnter {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 0.6;
+    transform: translateX(0);
+  }
+}
+
+@keyframes surfaceDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes riseInSm {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes riseInNav {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popInUtility {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes riseInFilter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardIntroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFilterEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes waveEnter {
+  from {
+    opacity: 0;
+    transform: scaleY(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fallbackIconEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes badgeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bellSwing {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(10deg); }
+  55% { transform: rotate(-8deg); }
+  80% { transform: rotate(4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes dotScaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes bookmarkPop {
+  0% { transform: scale(0.86); }
+  55% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bookmarkRipple {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes chipSelectPop {
+  0% { transform: scale(0.96); }
+  55% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
+@keyframes skeletonShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Initial load orchestration */
+.intro-bg-accent {
+  animation: bgAccentEnter 700ms var(--ease-enter) 0ms both;
+}
+
+.intro-header {
+  animation: surfaceDropIn 260ms var(--ease-enter) 0ms both;
+}
+
+.intro-brand {
+  animation: riseInSm 360ms var(--ease-enter) 35ms both;
+}
+
+.intro-nav {
+  animation: riseInNav 360ms var(--ease-enter) 70ms both;
+}
+
+.intro-utils {
+  animation: popInUtility 300ms var(--ease-enter) 100ms both;
+}
+
+.intro-filters {
+  animation: riseInFilter 380ms var(--ease-enter) 120ms both;
+}
+
+/* ---------- 2. Shared State Transitions ---------- */
+
+.anim-state {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--motion-standard);
+  transition-timing-function: var(--ease-standard);
+}
+
+/* ---------- 3. Header Scroll State ---------- */
+
+.site-header {
+  transition-property: background-color, box-shadow, border-color;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-standard);
+}
+
+/* ---------- 4. Logo Hover & Press ---------- */
+
+.brand-mark {
+  transition-property: transform;
+  transition-duration: var(--motion-standard);
+  transition-timing-function: var(--ease-standard);
+  transform-origin: center;
+}
+
+.brand-wordmark {
+  transition-property: transform;
+  transition-duration: var(--motion-standard);
+  transition-timing-function: var(--ease-standard);
+}
+
+.brand-link:active .brand-mark {
+  transform: scale(0.96);
+  transition-duration: var(--motion-instant);
+}
+
+/* ---------- 5. Primary Navigation & Shared Active Indicator ---------- */
+
+.nav-indicator {
+  transition-property: transform, width, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-standard);
+}
+
+.nav-link {
+  transition-property: color, background-color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-standard);
+}
+
+.nav-link .material-symbols-outlined {
+  transition-property: color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-standard);
+}
+
+.nav-link:active {
+  transform: scale(0.97);
+  transition-duration: var(--motion-instant);
+}
+
+.nav-link.is-active .material-symbols-outlined {
+  transform: scale(1);
+}
+
+/* ---------- 6. Header Report Button ---------- */
+
+.report-btn {
+  transition-property: transform, box-shadow, background-color;
+  transition-duration: var(--motion-standard);
+  transition-timing-function: var(--ease-standard);
+}
+
+.report-btn:active {
+  transform: scale(0.96);
+  transition-duration: var(--motion-instant);
+}
+
+/* ---------- 7. Notification Button & Popover ---------- */
+
+.notif-btn {
+  transition-property: transform, background-color, box-shadow;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+.notif-btn .material-symbols-outlined {
+  transition-property: transform;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-standard);
+  transform-origin: 50% 15%;
+}
+
+.notif-btn:active {
+  transform: scale(0.93);
+  transition-duration: var(--motion-instant);
+}
+
+.notif-btn.is-ringing .material-symbols-outlined {
+  animation: bellSwing 420ms var(--ease-standard) 1;
+}
+
+.notif-dot {
+  animation: dotScaleIn 200ms var(--ease-spring) 1;
+}
+
+/* ---------- 8. Account Avatar & Popovers ---------- */
+
+.account-avatar {
+  transition-property: transform, box-shadow;
+  transition-duration: var(--motion-standard);
+  transition-timing-function: var(--ease-standard);
+}
+
+.account-chevron,
+.sort-chevron {
+  transition-property: transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-standard);
+}
+
+.is-open .account-chevron,
+.is-open .sort-chevron {
+  transform: rotate(180deg);
+}
+
+/* Popover / dropdown animated surface (no display:none during animation) */
+.popover-surface {
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  pointer-events: none;
+  visibility: hidden;
+  transform-origin: top right;
+  transition:
+    opacity 150ms var(--ease-exit),
+    transform 150ms var(--ease-exit),
+    visibility 0ms linear 150ms;
+}
+
+.popover-surface.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 220ms var(--ease-enter),
+    transform 220ms var(--ease-enter),
+    visibility 0ms linear 0ms;
+}
+
+.sort-menu .popover-surface,
+.sort-menu-panel {
+  transform: translateY(5px) scale(0.98);
+}
+
+.sort-menu-panel.is-open {
+  transform: translateY(0) scale(1);
+}
+
+/* ---------- 9. Header Search Button-to-Field Morph ---------- */
+
+.header-search {
+  width: 40px;
+  border-radius: 9999px;
+  overflow: hidden;
+  transition:
+    width 300ms var(--ease-enter),
+    border-radius 300ms var(--ease-enter),
+    box-shadow 180ms var(--ease-standard),
+    background-color 180ms var(--ease-standard);
+}
+
+.header-search .search-trigger {
+  transition:
+    left 200ms var(--ease-standard),
+    transform 140ms var(--ease-standard),
+    color 140ms var(--ease-standard);
+}
+
+.header-search .search-trigger:active {
+  transform: scale(0.92);
+  transition-duration: var(--motion-instant);
+}
+
+.header-search .header-search-input {
+  opacity: 0;
+  transform: translateX(4px);
+  pointer-events: none;
+  transition:
+    opacity 120ms var(--ease-exit),
+    transform 120ms var(--ease-exit);
+}
+
+.header-search .search-clear-btn,
+.header-search .search-close-btn {
+  opacity: 0;
+  transform: scale(0.88);
+  pointer-events: none;
+  transition:
+    opacity 140ms var(--ease-standard),
+    transform 140ms var(--ease-standard),
+    background-color 140ms var(--ease-standard);
+}
+
+.header-search .search-clear-btn:active,
+.header-search .search-close-btn:active {
+  transform: scale(0.88);
+  transition-duration: var(--motion-instant);
+}
+
+.header-search.is-expanded {
+  width: 300px;
+  border-radius: 20px;
+  box-shadow: 0 0 0 2px var(--focus), 0 6px 20px rgba(53, 43, 32, 0.1);
+}
+
+.header-search.is-expanded .header-search-input {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  transition:
+    opacity 140ms var(--ease-enter) 90ms,
+    transform 160ms var(--ease-enter) 90ms;
+}
+
+.header-search.is-expanded .search-close-btn {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  transition:
+    opacity 140ms var(--ease-enter) 120ms,
+    transform 160ms var(--ease-enter) 120ms;
+}
+
+.header-search.is-expanded .search-clear-btn.is-visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+@media (max-width: 1023px) {
+  .header-search.is-expanded {
+    width: 240px;
+  }
+}
+
+@media (max-width: 639px) {
+  .header-search.is-expanded {
+    position: fixed;
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    z-index: 60;
+  }
+}
+
+/* ---------- 10. Filter Chips ---------- */
+
+.status-chip,
+.category-chip,
+.sort-toggle-btn {
+  transition-property: background-color, color, box-shadow, transform;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+.status-chip .material-symbols-outlined,
+.category-chip .material-symbols-outlined,
+.sort-toggle-btn .material-symbols-outlined {
+  transition-property: color, transform;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+.status-chip:active,
+.category-chip:active,
+.sort-toggle-btn:active {
+  transform: scale(0.96);
+  transition-duration: 90ms;
+}
+
+.chip-select-pop {
+  animation: chipSelectPop 220ms var(--ease-spring) 1;
+}
+
+/* ---------- 11. Masonry Cards & Sort Reflow ---------- */
+
+.listing-card {
+  transition-property: transform, box-shadow, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-standard);
+}
+
+.listing-card:active {
+  transform: scale(0.99);
+  transition-duration: 90ms;
+}
+
+.listing-card-media-img {
+  opacity: 0;
+  transition:
+    opacity 240ms var(--ease-standard),
+    transform 260ms var(--ease-standard);
+}
+
+.listing-card-media-img.is-loaded {
+  opacity: 1;
+}
+
+.listing-card.is-entering-intro {
+  animation: cardIntroEnter 420ms var(--ease-enter) var(--card-delay, 150ms) both;
+}
+
+.listing-card.is-entering-filter {
+  animation: cardFilterEnter 220ms var(--ease-enter) var(--card-delay, 0ms) both;
+}
+
+.listing-card.is-exiting {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity 140ms var(--ease-exit),
+    transform 140ms var(--ease-exit);
+}
+
+/* Sort reorder calm fade */
+.masonry-feed.is-sorting .listing-card {
+  opacity: 0.78;
+  transform: translateY(3px);
+  transition:
+    opacity 100ms var(--ease-standard),
+    transform 100ms var(--ease-standard);
+}
+
+/* Fallback wave & icon animations */
+.fallback-wave {
+  transform-origin: bottom;
+  animation: waveEnter 420ms var(--ease-enter) both;
+}
+
+.fallback-icon {
+  animation: fallbackIconEnter 260ms var(--ease-enter) both;
+  transition: transform 200ms var(--ease-standard);
+}
+
+/* Status badge entrance */
+.status-badge {
+  animation: badgeEnter 220ms var(--ease-enter) both;
+  transition: background-color 180ms var(--ease-standard), color 180ms var(--ease-standard), filter 180ms var(--ease-standard);
+}
+
+/* Hover-only rules (prevents sticky hover on touch devices) */
+@media (hover: hover) and (pointer: fine) {
+  .brand-link:hover .brand-mark {
+    transform: rotate(3.5deg) scale(1.04);
+  }
+
+  .brand-link:hover .brand-wordmark {
+    transform: translateX(1px);
+  }
+
+  .nav-link:not(.is-active):hover .material-symbols-outlined {
+    transform: translateY(-1px);
+    color: var(--ink);
+  }
+
+  .report-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(185, 87, 40, 0.28);
+  }
+
+  .notif-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .notif-btn:hover .material-symbols-outlined {
+    transform: rotate(5deg);
+  }
+
+  .account-menu-btn:hover .account-avatar {
+    transform: scale(1.04);
+    box-shadow: 0 4px 12px rgba(53, 43, 32, 0.14);
+  }
+
+  .header-search:not(.is-expanded) .search-trigger:hover .material-symbols-outlined {
+    transform: scale(1.06) rotate(3deg);
+  }
+
+  .status-chip:hover,
+  .category-chip:hover,
+  .sort-toggle-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .status-chip:hover .material-symbols-outlined,
+  .category-chip:hover .material-symbols-outlined,
+  .sort-toggle-btn:hover .material-symbols-outlined {
+    transform: translateY(-1px) scale(1.04);
+  }
+
+  .listing-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .listing-card:hover .listing-card-media-img {
+    transform: scale(1.025);
+  }
+
+  .listing-card:hover .fallback-icon {
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  .listing-card:hover .status-badge {
+    filter: brightness(0.97);
+  }
+
+  .bookmark-btn:hover .material-symbols-outlined {
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 1023px) and (hover: hover) {
+  .listing-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* ---------- 12. Bookmark Micro-interaction ---------- */
+
+.bookmark-btn {
+  transition:
+    background-color 180ms var(--ease-standard),
+    color 180ms var(--ease-standard),
+    transform 100ms var(--ease-standard);
+}
+
+.bookmark-btn .material-symbols-outlined {
+  transition: transform 150ms var(--ease-standard);
+}
+
+.bookmark-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--primary);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bookmark-btn.is-saving {
+  animation: bookmarkPop 320ms var(--ease-spring) 1;
+}
+
+.bookmark-btn.is-saving::after {
+  animation: bookmarkRipple 420ms var(--ease-enter) 1;
+}
+
+.bookmark-btn.is-unsaving {
+  transform: scale(0.9);
+}
+
+/* ---------- 13. Empty State & End-of-Feed ---------- */
+
+.empty-state {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 360ms var(--ease-enter), transform 360ms var(--ease-enter);
+}
+
+.empty-state.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.empty-state .empty-icon-circle {
+  transform: scale(0.88);
+  opacity: 0;
+  transition: transform 360ms var(--ease-spring) 80ms, opacity 240ms var(--ease-enter) 80ms;
+}
+
+.empty-state.is-visible .empty-icon-circle {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.empty-state .empty-copy {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 280ms var(--ease-enter) 120ms, transform 280ms var(--ease-enter) 120ms;
+}
+
+.empty-state.is-visible .empty-copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.empty-state .empty-action {
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 260ms var(--ease-enter) 160ms, transform 260ms var(--ease-enter) 160ms;
+}
+
+.empty-state.is-visible .empty-action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.end-of-feed {
+  opacity: 0;
+  transition: opacity 180ms var(--ease-standard);
+}
+
+.end-of-feed.is-visible {
+  opacity: 1;
+}
+
+/* ---------- 14. Skeleton Shimmer ---------- */
+
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-soft);
+}
+
+.skeleton-block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 254, 252, 0) 0%,
+    rgba(255, 254, 252, 0.45) 50%,
+    rgba(255, 254, 252, 0) 100%
+  );
+  animation: skeletonShimmer 1.4s var(--ease-linear) infinite;
+}
+
+.spinner-icon {
+  animation: spin 800ms var(--ease-linear) infinite;
+}
+
+/* ---------- 15. Report Modal Transition ---------- */
+
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 170ms var(--ease-exit),
+    visibility 0ms linear 170ms;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 180ms var(--ease-enter),
+    visibility 0ms linear 0ms;
+}
+
+.modal-panel {
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition:
+    opacity 170ms var(--ease-exit),
+    transform 170ms var(--ease-exit);
+}
+
+.modal-backdrop.is-open .modal-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 280ms var(--ease-enter),
+    transform 280ms var(--ease-enter);
+}
+
+/* ---------- 16. Detail Surface Entrance ---------- */
+
+.view-surface-enter {
+  animation: cardFilterEnter 220ms var(--ease-enter) both;
+}
+
+/* ---------- 17. Toast Feedback ---------- */
+
+.toast-item {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 220ms var(--ease-enter),
+    transform 220ms var(--ease-enter);
+}
+
+.toast-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-item.is-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 160ms var(--ease-exit),
+    transform 160ms var(--ease-exit);
+}
+
+.toast-item .toast-icon {
+  transform: scale(0.9);
+  transition: transform 200ms var(--ease-spring) 40ms;
+}
+
+.toast-item.is-visible .toast-icon {
+  transform: scale(1);
+}
+
+@media (max-width: 639px) {
+  .toast-item {
+    transform: translateY(8px);
+  }
+  .toast-item.is-leaving {
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- 18. Accessible Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

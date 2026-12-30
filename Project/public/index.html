@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore — LOCUS Campus Lost &amp; Found</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet" />
+
+  <!-- Tailwind Runtime & Extracted Design Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind.config.js"></script>
+
+  <!-- Separated Stylesheets -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body class="bg-canvas text-on-canvas font-body antialiased selection:bg-brand-soft selection:text-on-brand-soft">
+  <div class="relative min-h-screen overflow-x-hidden">
+
+    <!-- Restrained abstract background accent in header/filter region -->
+    <div class="intro-bg-accent pointer-events-none absolute top-0 right-0 w-full max-w-4xl h-56 overflow-hidden opacity-60" aria-hidden="true">
+      <svg viewBox="0 0 900 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover">
+        <path d="M220 -20C360 90 490 25 650 110C770 175 860 120 940 70V-20H220Z" fill="#F4DED1" fill-opacity="0.55"></path>
+        <path d="M410 210C530 140 620 60 760 120C840 155 890 130 940 105V220H410Z" fill="#F0E9E1" fill-opacity="0.8"></path>
+      </svg>
+    </div>
+
+    <!-- Compact Horizontal Navigation -->
+    <header id="site-header" class="site-header intro-header sticky top-0 z-30">
+      <div class="max-w-[1600px] mx-auto px-4 md:px-6 lg:px-page-margin h-16 flex items-center justify-between gap-3">
+
+        <!-- Left Group: Brand Mark & Descriptor -->
+        <div class="intro-brand flex items-center gap-3.5 shrink-0">
+          <a href="#explore" data-nav="explore" class="brand-link flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-sm">
+            <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="14" y="1.5" width="17.68" height="17.68" rx="4" transform="rotate(45 14 1.5)" fill="#B95728"></rect>
+              <path d="M14 7.5L15.65 12.35L20.5 14L15.65 15.65L14 20.5L12.35 15.65L7.5 14L12.35 12.35L14 7.5Z" fill="#FFFEFC"></path>
+            </svg>
+            <span class="brand-wordmark font-headline text-headline-sm tracking-tight text-ink">LOCUS</span>
+          </a>
+          <span class="hidden sm:inline-block h-4 w-px bg-outline" aria-hidden="true"></span>
+          <span class="hidden sm:inline-block font-label text-label-sm tracking-wider uppercase text-ink-muted">Campus Lost &amp; Found</span>
+        </div>
+
+        <!-- Middle Group: Primary Navigation with Shared Active Pill -->
+        <nav id="primary-nav" aria-label="Primary" class="primary-nav intro-nav hidden md:flex items-center gap-1">
+          <span id="nav-indicator" class="nav-indicator" aria-hidden="true"></span>
+          <a href="#explore" data-nav="explore" aria-current="page" class="nav-link is-active inline-flex items-center gap-2 px-4 py-2 rounded-full text-ink hover:bg-surface-soft/70 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+            <span>Explore</span>
+          </a>
+          <a href="#my-items" data-nav="my-items" class="nav-link inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-ink hover:bg-surface-soft/70 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">layers</span>
+            <span>My Items</span>
+          </a>
+          <a href="#activity" data-nav="activity" class="nav-link inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-ink hover:bg-surface-soft/70 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">monitoring</span>
+            <span>Activity</span>
+          </a>
+        </nav>
+
+        <!-- Right Group: Report, Morphing Search, Notifications & Account -->
+        <div class="intro-utils flex items-center gap-2 shrink-0 relative">
+
+          <!-- Compact Primary Report Action -->
+          <button id="header-report-btn" type="button" aria-label="Report item" class="report-btn inline-flex items-center justify-center gap-1.5 h-10 w-10 lg:w-auto lg:px-4 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus shrink-0">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">add</span>
+            <span class="hidden lg:inline">Report item</span>
+          </button>
+
+          <!-- Search Button-to-Field Morph Component -->
+          <div id="header-search" class="header-search" data-state="closed">
+            <button
+              id="search-toggle-btn"
+              type="button"
+              class="search-trigger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              aria-label="Open search"
+              aria-expanded="false"
+              aria-controls="header-search-input"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+            </button>
+
+            <input
+              id="header-search-input"
+              type="search"
+              class="header-search-input"
+              aria-label="Search listings"
+              placeholder="Search items..."
+              tabindex="-1"
+            />
+
+            <button
+              id="feed-search-clear"
+              type="button"
+              class="search-clear-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              aria-label="Clear search"
+              tabindex="-1"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">backspace</span>
+            </button>
+
+            <button
+              id="header-search-close"
+              type="button"
+              class="search-close-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              aria-label="Close search"
+              tabindex="-1"
+            >
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Notifications Button & Popover -->
+          <div class="relative shrink-0">
+            <button
+              id="notifications-btn"
+              type="button"
+              aria-label="Notifications"
+              aria-expanded="false"
+              aria-controls="notifications-popover"
+              class="notif-btn relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-ink shadow-sm hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            >
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span id="notifications-dot" hidden aria-hidden="true" class="notif-dot absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
+            </button>
+
+            <div id="notifications-popover" class="popover-surface absolute right-0 top-12 w-72 bg-surface rounded-md border border-outline/60 p-3 z-40" role="region" aria-label="Notifications">
+              <p class="font-label text-label-sm text-ink-muted mb-2">Notifications</p>
+              <p id="notifications-summary" class="font-body text-body-sm text-ink mb-3">Sign in to view pending claims on your listings.</p>
+              <button type="button" id="notifications-action-btn" class="anim-state w-full py-2 rounded-full bg-surface-soft text-ink font-label text-label-sm hover:bg-outline/60">
+                Open Activity
+              </button>
+            </div>
+          </div>
+
+          <!-- Account Avatar & Menu -->
+          <div class="relative shrink-0">
+            <button
+              id="account-menu-btn"
+              type="button"
+              aria-label="Account menu"
+              aria-expanded="false"
+              aria-controls="account-dropdown"
+              class="account-menu-btn anim-state inline-flex items-center gap-1.5 pl-1 pr-2 py-1 rounded-full hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            >
+              <span id="account-avatar" class="account-avatar w-8 h-8 rounded-full bg-brand-soft text-on-brand-soft inline-flex items-center justify-center font-label text-label-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+              </span>
+              <span class="account-chevron material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="account-dropdown" class="popover-surface absolute right-0 top-12 w-56 bg-surface rounded-md border border-outline/60 p-2 z-40">
+              <div id="account-signed-out">
+                <button type="button" data-goto="auth" class="anim-state w-full flex items-center gap-2 px-3 py-2 rounded-sm text-left font-label text-label-md text-ink hover:bg-surface-soft">
+                  <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">login</span>
+                  <span>Login / Register</span>
+                </button>
+              </div>
+              <div id="account-signed-in" hidden>
+                <div class="px-3 py-2 border-b border-outline/60 mb-1">
+                  <p id="user-greeting" class="font-label text-label-md text-ink truncate"></p>
+                  <p id="user-subtext" class="font-body text-body-sm text-ink-muted truncate"></p>
+                </div>
+                <button type="button" data-open-report="true" class="anim-state w-full flex items-center gap-2 px-3 py-2 rounded-sm text-left font-label text-label-md text-ink hover:bg-surface-soft">
+                  <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">add_circle</span>
+                  <span>Report Item</span>
+                </button>
+                <button type="button" data-goto="my-items" class="anim-state w-full flex items-center gap-2 px-3 py-2 rounded-sm text-left font-label text-label-md text-ink hover:bg-surface-soft">
+                  <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">layers</span>
+                  <span>My Items</span>
+                </button>
+                <button type="button" data-goto="activity" class="anim-state w-full flex items-center gap-2 px-3 py-2 rounded-sm text-left font-label text-label-md text-ink hover:bg-surface-soft">
+                  <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">monitoring</span>
+                  <span>Activity</span>
+                </button>
+                <button id="logout-btn" type="button" class="anim-state w-full flex items-center gap-2 px-3 py-2 rounded-sm text-left font-label text-label-md text-on-lost hover:bg-lost-soft mt-1 border-t border-outline/60 pt-2">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mobile Primary Navigation -->
+      <nav aria-label="Mobile Primary" class="flex md:hidden items-center gap-2 px-4 pb-2.5 overflow-x-auto no-scrollbar">
+        <a href="#explore" data-nav="explore" class="nav-link is-active inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-ink font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
+          <span>Explore</span>
+        </a>
+        <a href="#my-items" data-nav="my-items" class="nav-link inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-ink font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">layers</span>
+          <span>My Items</span>
+        </a>
+        <a href="#activity" data-nav="activity" class="nav-link inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-ink font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">monitoring</span>
+          <span>Activity</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Discovery Surface -->
+    <main class="relative z-10 max-w-[1600px] mx-auto px-4 md:px-6 lg:px-page-margin pt-4 pb-16">
+
+      <!-- =====================================================
+           VIEW 1: EXPLORE DISCOVERY FEED
+           ===================================================== -->
+      <section id="view-explore" class="view">
+
+        <!-- Compact Filter & Sorting Row (non-sticky to preserve vertical space) -->
+        <section aria-label="Feed filters and sorting" class="intro-filters flex items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
+
+            <!-- Status Filters -->
+            <div class="flex items-center gap-2 shrink-0" role="group" aria-label="Status filter">
+              <button data-filter-status="all" aria-pressed="true" type="button" class="status-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">grid_view</span>
+                <span>All</span>
+              </button>
+
+              <button data-filter-status="lost" aria-pressed="false" type="button" class="status-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-[17px] text-ink-muted" aria-hidden="true">location_on</span>
+                <span>Lost</span>
+              </button>
+
+              <button data-filter-status="found" aria-pressed="false" type="button" class="status-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-[17px] text-ink-muted" aria-hidden="true">check_circle</span>
+                <span>Found</span>
+              </button>
+            </div>
+
+            <span class="h-5 w-px bg-outline shrink-0 mx-1" aria-hidden="true"></span>
+
+            <!-- Category Filters -->
+            <div class="flex items-center gap-2 shrink-0" role="group" aria-label="Category filter">
+              <button data-filter-category="electronics" aria-pressed="false" type="button" class="category-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-[17px] text-ink-muted" aria-hidden="true">devices</span>
+                <span>Electronics</span>
+              </button>
+
+              <button data-filter-category="accessories" aria-pressed="false" type="button" class="category-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-[17px] text-ink-muted" aria-hidden="true">sell</span>
+                <span>Accessories</span>
+              </button>
+
+              <button data-filter-category="books" aria-pressed="false" type="button" class="category-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-[17px] text-ink-muted" aria-hidden="true">menu_book</span>
+                <span>Books</span>
+              </button>
+
+              <button data-filter-category="stationery" aria-pressed="false" type="button" class="category-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-[17px] text-ink-muted" aria-hidden="true">edit</span>
+                <span>Stationery</span>
+              </button>
+
+              <button data-filter-category="others" aria-pressed="false" type="button" class="category-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined text-[17px] text-ink-muted" aria-hidden="true">more_horiz</span>
+                <span>Others</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Sort Control with Anchored Menu -->
+          <div id="sort-control" class="relative shrink-0">
+            <button
+              id="sort-toggle-btn"
+              type="button"
+              aria-label="Sort order: Recent"
+              aria-expanded="false"
+              aria-controls="sort-menu"
+              class="sort-toggle-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md shadow-sm hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            >
+              <span class="material-symbols-outlined text-[17px] text-ink-muted" aria-hidden="true">swap_vert</span>
+              <span id="sort-label">Recent</span>
+              <span class="sort-chevron material-symbols-outlined text-[17px] text-ink-muted" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="sort-menu" role="menu" aria-label="Sort listings" class="popover-surface sort-menu-panel absolute right-0 top-12 w-40 bg-surface rounded-md border border-outline/60 p-1.5 z-30">
+              <button type="button" role="menuitemradio" aria-checked="true" data-sort="recent" class="sort-option anim-state w-full flex items-center justify-between px-3 py-2 rounded-sm font-label text-label-md text-ink bg-surface-soft">
+                <span>Recent</span>
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">check</span>
+              </button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-sort="oldest" class="sort-option anim-state w-full flex items-center justify-between px-3 py-2 rounded-sm font-label text-label-md text-ink hover:bg-surface-soft">
+                <span>Oldest</span>
+                <span class="material-symbols-outlined text-[16px] text-primary opacity-0" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inline Feed Load Error (keeps loaded cards visible) -->
+        <div id="feed-error" hidden class="surface-card mb-5 px-4 py-3 flex items-center justify-between gap-4 border border-lost bg-lost-soft">
+          <div class="flex items-center gap-2 font-body text-body-md text-on-lost">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">error</span>
+            <span id="feed-error-text">Unable to load listings.</span>
+          </div>
+          <button type="button" id="feed-retry-btn" class="anim-state px-4 py-1.5 rounded-full bg-surface text-ink font-label text-label-sm shadow-sm hover:bg-surface-soft active:scale-95">Retry</button>
+        </div>
+
+        <!-- Dynamic Masonry Discovery Feed (populated from GET /api/items) -->
+        <section aria-label="Lost and found listings">
+          <div id="masonry-feed" class="masonry-feed columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-gutter-lg"></div>
+
+          <!-- Empty Filter State -->
+          <div id="empty-state" hidden class="empty-state py-16 text-center max-w-sm mx-auto">
+            <div class="empty-icon-circle w-12 h-12 rounded-full bg-surface-soft text-ink-muted inline-flex items-center justify-center mb-3">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search_off</span>
+            </div>
+            <p id="empty-state-message" class="empty-copy font-body text-body-md text-ink mb-4">No listings match these filters.</p>
+            <button id="reset-filters-btn" type="button" class="empty-action anim-state inline-flex items-center justify-center px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+              <span id="reset-filters-label">Clear filters</span>
+            </button>
+          </div>
+
+          <!-- Unobtrusive End-of-Feed Message -->
+          <p id="end-of-feed" hidden class="end-of-feed mt-8 text-center font-body text-body-sm text-ink-muted">
+            You&#39;re all caught up.
+          </p>
+        </section>
+      </section>
+
+      <!-- =====================================================
+           VIEW 2: LOGIN & REGISTRATION
+           ===================================================== -->
+      <section id="view-auth" hidden class="view view-surface-enter max-w-md mx-auto pt-4">
+        <h2 class="font-headline text-headline-lg text-ink mb-4">Account Access</h2>
+        <div class="flex gap-2 mb-4">
+          <button type="button" id="tab-login" class="subtab-btn is-active anim-state px-4 py-2 rounded-full bg-surface font-label text-label-md shadow-sm">Login</button>
+          <button type="button" id="tab-register" class="subtab-btn anim-state px-4 py-2 rounded-full bg-surface text-ink font-label text-label-md shadow-sm hover:bg-surface-soft">Register</button>
+        </div>
+
+        <form id="login-form" class="surface-card p-6 space-y-4">
+          <h3 class="font-headline text-headline-sm text-ink">Login</h3>
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Email</span>
+            <input type="email" id="login-email" required placeholder="student@campus.edu" class="field-input anim-state" />
+          </label>
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Password</span>
+            <input type="password" id="login-password" required placeholder="Enter password" class="field-input anim-state" />
+          </label>
+          <button type="submit" class="anim-state w-full py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover active:scale-[0.98]">Login</button>
+        </form>
+
+        <form id="register-form" hidden class="surface-card p-6 space-y-4">
+          <h3 class="font-headline text-headline-sm text-ink">Register</h3>
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Full Name</span>
+            <input type="text" id="register-name" required placeholder="Your full name" class="field-input anim-state" />
+          </label>
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Email</span>
+            <input type="email" id="register-email" required placeholder="student@campus.edu" class="field-input anim-state" />
+          </label>
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Student ID</span>
+            <input type="text" id="register-student-id" required placeholder="e.g. CS2025-042" class="field-input anim-state" />
+          </label>
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Password</span>
+            <input type="password" id="register-password" required minlength="6" placeholder="At least 6 characters" class="field-input anim-state" />
+          </label>
+          <button type="submit" class="anim-state w-full py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover active:scale-[0.98]">Create Account</button>
+        </form>
+      </section>
+
+      <!-- =====================================================
+           VIEW 3: ITEM DETAILS
+           ===================================================== -->
+      <section id="view-detail" hidden class="view view-surface-enter max-w-3xl mx-auto">
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <h2 class="font-headline text-headline-lg text-ink">Item Details</h2>
+          <button type="button" id="detail-back-btn" class="anim-state inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-ink font-label text-label-md shadow-sm hover:bg-surface-soft active:scale-95">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </button>
+        </div>
+        <div id="detail-content" class="surface-card p-6"></div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 4: MY ITEMS (User's Own Listings)
+           ===================================================== -->
+      <section id="view-my-items" hidden class="view view-surface-enter">
+        <div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
+          <h2 class="font-headline text-headline-lg text-ink">My Items</h2>
+          <button type="button" data-open-report="true" class="report-btn inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Report item</span>
+          </button>
+        </div>
+        <div id="my-listings-list" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter-lg"></div>
+      </section>
+
+      <!-- =====================================================
+           VIEW 5: ACTIVITY (Dashboard Stats + Claims Tabs)
+           ===================================================== -->
+      <section id="view-activity" hidden class="view view-surface-enter">
+        <div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
+          <h2 class="font-headline text-headline-lg text-ink">Activity</h2>
+          <button type="button" id="refresh-activity-btn" class="anim-state inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-ink font-label text-label-md shadow-sm hover:bg-surface-soft active:scale-95">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">refresh</span>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <!-- Live Database Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
+          <div class="surface-card p-5">
+            <p class="font-label text-label-sm text-ink-muted mb-1">Active Lost</p>
+            <strong id="stat-active-lost" class="font-headline text-headline-lg text-on-lost tabular-nums">0</strong>
+          </div>
+          <div class="surface-card p-5">
+            <p class="font-label text-label-sm text-ink-muted mb-1">Active Found</p>
+            <strong id="stat-active-found" class="font-headline text-headline-lg text-on-found tabular-nums">0</strong>
+          </div>
+          <div class="surface-card p-5">
+            <p class="font-label text-label-sm text-ink-muted mb-1">Resolved</p>
+            <strong id="stat-resolved" class="font-headline text-headline-lg text-ink tabular-nums">0</strong>
+          </div>
+          <div class="surface-card p-5">
+            <p class="font-label text-label-sm text-ink-muted mb-1">My Listings</p>
+            <strong id="stat-my-listings" class="font-headline text-headline-lg text-ink tabular-nums">0</strong>
+          </div>
+          <div class="surface-card p-5">
+            <p class="font-label text-label-sm text-ink-muted mb-1">Pending Claims</p>
+            <strong id="stat-pending-claims" class="font-headline text-headline-lg text-primary tabular-nums">0</strong>
+          </div>
+        </div>
+
+        <!-- Claims Sub-tabs -->
+        <div class="flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Claims sections">
+          <button type="button" id="tab-claims-received" role="tab" aria-selected="true" class="subtab-btn is-active anim-state px-4 py-2 rounded-full bg-surface font-label text-label-md shadow-sm">Claims Received</button>
+          <button type="button" id="tab-my-claims" role="tab" aria-selected="false" class="subtab-btn anim-state px-4 py-2 rounded-full bg-surface text-ink font-label text-label-md shadow-sm hover:bg-surface-soft">My Claims</button>
+        </div>
+
+        <div id="panel-claims-received" class="space-y-4">
+          <div id="claims-received-list" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+        <div id="panel-my-claims" hidden class="space-y-4">
+          <div id="my-claims-list" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================
+       REPORT / EDIT ITEM MODAL
+       ===================================================== -->
+  <div id="report-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="report-heading" hidden>
+    <div class="modal-panel p-6">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 id="report-heading" class="font-headline text-headline-sm text-ink">Report Lost or Found Item</h2>
+        <button id="report-modal-close" type="button" aria-label="Close report modal" class="anim-state w-9 h-9 rounded-full inline-flex items-center justify-center text-ink-muted hover:bg-surface-soft hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="item-form" class="space-y-4">
+        <input type="hidden" id="item-id" />
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Type</span>
+            <select id="item-type" required class="field-input anim-state">
+              <option value="LOST">LOST</option>
+              <option value="FOUND">FOUND</option>
+            </select>
+          </label>
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Category</span>
+            <select id="item-category" required class="field-input anim-state">
+              <option value="Electronics">Electronics</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Books">Books</option>
+              <option value="Stationery">Stationery</option>
+              <option value="Others">Others</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+        <label class="block space-y-1.5">
+          <span class="font-label text-label-sm text-ink-muted">Title</span>
+          <input type="text" id="item-title" required maxlength="120" placeholder="e.g. Black Leather Wallet" class="field-input anim-state" />
+        </label>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Location</span>
+            <input type="text" id="item-location" required maxlength="150" placeholder="e.g. Library, 2nd Floor" class="field-input anim-state" />
+          </label>
+          <label class="block space-y-1.5">
+            <span class="font-label text-label-sm text-ink-muted">Date</span>
+            <input type="date" id="item-date" required class="field-input anim-state" />
+          </label>
+        </div>
+        <label class="block space-y-1.5">
+          <span class="font-label text-label-sm text-ink-muted">Image URL (optional)</span>
+          <input type="url" id="item-image-url" placeholder="https://example.com/item.jpg" class="field-input anim-state" />
+        </label>
+        <label class="block space-y-1.5">
+          <span class="font-label text-label-sm text-ink-muted">Description</span>
+          <textarea id="item-description" required rows="4" maxlength="1000" placeholder="Describe distinguishing marks, brand, color, etc." class="field-input anim-state"></textarea>
+        </label>
+        <div class="flex flex-wrap gap-2.5 pt-2 justify-end">
+          <button type="button" id="item-cancel-edit-btn" class="anim-state px-5 py-2.5 rounded-full bg-surface-soft text-ink font-label text-label-md hover:bg-outline/60 active:scale-95">Cancel</button>
+          <button type="submit" id="item-submit-btn" class="anim-state inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover active:scale-95">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Logic -->
+  <script src="script.js"></script>
+</body>
+</html>

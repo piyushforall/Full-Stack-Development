@@ -1,0 +1,326 @@
+/* =========================================================
+   LOCUS — Base Styles & Component Layout
+   ========================================================= */
+
+:root {
+  --canvas: #F5F0E9;
+  --surface: #FFFEFC;
+  --surface-soft: #F0E9E1;
+  --ink: #242522;
+  --ink-muted: #6B6A63;
+  --ink-subtle: #76736C;
+  --primary: #B95728;
+  --primary-hover: #99451F;
+  --brand-soft: #F4DED1;
+  --lost: #F7D9CC;
+  --on-lost: #843B27;
+  --found: #DCE9D5;
+  --on-found: #294B32;
+  --found-soft: #EFF3EC;
+  --lost-soft: #F7EFE9;
+  --focus: #315F8A;
+  --outline: #E2D9CE;
+  --shadow-card: 0 4px 20px rgba(53, 43, 32, 0.08);
+  --shadow-card-hover: 0 10px 28px rgba(53, 43, 32, 0.12);
+  --shadow-input: 0 2px 12px rgba(53, 43, 32, 0.06);
+  --shadow-popover: 0 12px 32px rgba(53, 43, 32, 0.14);
+}
+
+/* Material Symbols normalization */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+.icon-outlined {
+  font-variation-settings: 'FILL' 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Horizontal filter rail scrollbar hiding */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Header & Scroll Surface */
+.site-header {
+  background-color: rgba(245, 240, 233, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(245, 240, 233, 0.97);
+  box-shadow: 0 4px 18px rgba(53, 43, 32, 0.08);
+}
+
+/* Primary Navigation with Shared Sliding Active Pill */
+.primary-nav {
+  position: relative;
+}
+
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--primary);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+.nav-link {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-link.is-active {
+  color: #ffffff;
+}
+
+.nav-link.is-active .material-symbols-outlined {
+  color: #ffffff;
+}
+
+/* Mobile fallback pill background */
+@media (max-width: 767px) {
+  .nav-link.is-active {
+    background-color: var(--primary);
+  }
+}
+
+/* Header Morphing Search Control */
+.header-search {
+  position: relative;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-input);
+  flex-shrink: 0;
+}
+
+.header-search .search-trigger {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--ink);
+  z-index: 2;
+}
+
+.header-search.is-expanded .search-trigger {
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+.header-search-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 64px 0 42px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.header-search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.header-search-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.header-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-clear-btn,
+.search-close-btn {
+  position: absolute;
+  top: 50%;
+  margin-top: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+}
+
+.search-clear-btn {
+  right: 34px;
+}
+
+.search-close-btn {
+  right: 7px;
+}
+
+.search-clear-btn:hover,
+.search-close-btn:hover {
+  background-color: var(--surface-soft);
+  color: var(--ink);
+}
+
+/* Popover / dropdown surfaces */
+.popover-surface {
+  box-shadow: var(--shadow-popover);
+}
+
+/* Card shadow & visible unclipped focus ring */
+.listing-card {
+  box-shadow: var(--shadow-card);
+}
+
+.listing-card:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.listing-card a:focus-visible {
+  outline: none;
+}
+
+/* Styled secondary views */
+.surface-card {
+  background-color: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--outline);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 14px;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px var(--focus);
+}
+
+.detail-image {
+  max-height: 420px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.subtab-btn.is-active {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.subtab-btn.is-active:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Report Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(36, 37, 34, 0.45);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 600px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background-color: var(--surface);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(36, 37, 34, 0.24);
+}
+
+/* Toast Container */
+.toast-container {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(340px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(53, 43, 32, 0.16);
+  border: 1px solid var(--outline);
+}
+
+.toast-item.success {
+  background-color: var(--found-soft);
+  border-color: var(--found);
+  color: var(--on-found);
+}
+
+.toast-item.error {
+  background-color: var(--lost-soft);
+  border-color: var(--lost);
+  color: var(--on-lost);
+}
+
+@media (max-width: 639px) {
+  .toast-container {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}
