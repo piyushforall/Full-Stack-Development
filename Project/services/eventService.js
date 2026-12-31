@@ -1,27 +1,10 @@
 const EventEmitter = require('events');
-const fs = require('fs');
-const path = require('path');
-
-const logsDir = path.join(__dirname, '..', 'logs');
-const logFilePath = path.join(logsDir, 'activity.log');
-
-function ensureLogDirectory() {
-  if (!fs.existsSync(logsDir)) {
-    fs.mkdirSync(logsDir, { recursive: true });
-  }
-}
 
 function logActivity(action, details) {
-  ensureLogDirectory();
   const timestamp = new Date().toISOString();
   const sanitized = String(details).replace(/[\r\n]+/g, ' ').trim();
-  const line = `[${timestamp}] [${action}] ${sanitized}\n`;
-
-  fs.appendFile(logFilePath, line, 'utf8', (err) => {
-    if (err) {
-      console.error('Failed to write activity log:', err.message);
-    }
-  });
+  const line = `[${timestamp}] [${action}] ${sanitized}`;
+  console.info(line);
 }
 
 const locusEmitter = new EventEmitter();
@@ -62,7 +45,4 @@ locusEmitter.on('itemResolved', ({ item, userEmail }) => {
   logActivity('ITEM_RESOLVED', details);
 });
 
-// Initialize directory on module load
-ensureLogDirectory();
-
-module.exports = { locusEmitter, logActivity, logFilePath };
+module.exports = { locusEmitter, logActivity, logFilePath: null };
